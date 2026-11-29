@@ -7,7 +7,12 @@
     {"url":"https://www.youtube.com/channel/UCNVsZnDXOM4PodYIEgM2e4w","category":"Jornalismo","year":null,"authorized":true},
     {"url":"https://www.youtube.com/channel/UCK5RRQ3TdwAbbCWrtnXsN3Q","category":"Filmes","year":null,"authorized":true},
     {"url":"https://www.youtube.com/channel/UCklg72s4SymWVrriqiUgXhw","category":"Filmes","year":null,"authorized":true},
-    {"url":"https://www.youtube.com/channel/UCm5U4zqpahzyNXBv5ZT51Jw","category":"Filmes","year":null,"authorized":true}
+    {"url":"https://www.youtube.com/channel/UCm5U4zqpahzyNXBv5ZT51Jw","category":"Filmes","year":null,"authorized":true},
+    {"url":"https://www.youtube.com/channel/UCSaGPXsr3MbkOVpNFfZ5Bag","category":"Auditório","year":null,"authorized":true},
+    {"url":"https://www.youtube.com/channel/UCR3TOnFWDeAlT-Ho6LueDmg","category":"","year":null,"authorized":true},
+    {"url":"https://www.youtube.com/channel/UC-5npwFvOH9Mp_a15T0VT9g","category":"Auditório","year":null,"authorized":true},
+    {"url":"https://www.youtube.com/channel/UCA6Roeo-qFVk3jvjAdag7Uw","category":"Séries","year":null,"authorized":true},
+    {"url":"https://www.youtube.com/channel/UCwGeEYSGG3hZdrb3HQqz3gA","category":"Séries","year":null,"authorized":true}
   ],
   "videos": [
     {"id":"gpPUsXyqh3s","year":1986,"category":"Esportes","broadcaster":"TV Cultura","duration":6124,"authorized":true,"note":"Roda Viva com Ayrton Senna"},
@@ -28,7 +33,30 @@
     {"id":"X1MgdwU2BCM","year":1995,"category":"Filmes","broadcaster":"","duration":5760,"authorized":true,"note":"Johnny Mnemonic, NetMovies Clássicos; duração aproximada"},
     {"id":"z-bh6RtUtlU","year":1995,"category":"Filmes","broadcaster":"","duration":6420,"authorized":true,"note":"Ensina-me a Viver, NetMovies Clássicos; duração aproximada"},
     {"id":"rteF2TGsACM","year":2008,"category":"Filmes","broadcaster":"","duration":5880,"authorized":true,"note":"O Assassino do Alfabeto, NetMovies Terror; duração aproximada"},
-    {"id":"tLQIQo53quk","year":2005,"category":"Filmes","broadcaster":"","duration":5520,"authorized":true,"note":"Cerberus, NetMovies; duração aproximada"}
+    {"id":"tLQIQo53quk","year":2005,"category":"Filmes","broadcaster":"","duration":5520,"authorized":true,"note":"Cerberus, NetMovies; duração aproximada"},
+    {"id":"wxSgRnXwxdc","year":1988,"category":"Auditório","broadcaster":"SBT","duration":null,"authorized":true,"note":"Qual é a Música? 17/01/1988 — canal oficial TBT SBT"},
+    {"id":"UakUxCd_9Zo","year":1987,"category":"Auditório","broadcaster":"SBT","duration":null,"authorized":true,"note":"Qual é a Música? 16/08/1987"},
+    {"id":"u5qELdUlR3I","year":1990,"category":"Auditório","broadcaster":"SBT","duration":null,"authorized":true,"note":"Viva a Noite com Gugu Liberato 10/02/1990"},
+    {"id":"vvoAytmhhYw","year":1990,"category":"Séries","broadcaster":"TV Cultura","duration":null,"authorized":true,"note":"Rá-Tim-Bum, especial Cultura 45 anos"},
+    {"id":"6DhdAfqcmNs","year":2000,"category":"Música","broadcaster":"TV Cultura","duration":null,"authorized":true,"note":"Musikaos, especial Cultura 45 anos"},
+    {"id":"U469TnGyWfk","year":1997,"category":"Novelas","broadcaster":"SBT","duration":null,"authorized":true,"note":"Chiquititas capítulo 001"},
+    {"id":"ujvKXFxfdrE","year":1997,"category":"Novelas","broadcaster":"SBT","duration":null,"authorized":true,"note":"Chiquititas capítulo 002"},
+    {"id":"U5GaYgB3ERo","year":1997,"category":"Novelas","broadcaster":"SBT","duration":1952,"authorized":true,"note":"Chiquititas capítulo 057"},
+    {"id":"CWMzWEs84mE","year":1997,"category":"Novelas","broadcaster":"SBT","duration":1955,"authorized":true,"note":"Chiquititas capítulo 053"},
+    {"id":"QS-T29VO3fQ","year":1997,"category":"Novelas","broadcaster":"SBT","duration":2341,"authorized":true,"note":"Chiquititas capítulo 052"},
+    {"id":"WkREcqfrrX8","year":1997,"category":"Novelas","broadcaster":"SBT","duration":2007,"authorized":true,"note":"Chiquititas capítulo 051"},
+    {"id":"TOiF-rG2M64","year":1997,"category":"Novelas","broadcaster":"SBT","duration":2046,"authorized":true,"note":"Chiquititas capítulo 050"},
+    {"id":"lzAa2XGk4JE","year":2002,"category":"Novelas","broadcaster":"SBT","duration":2615,"authorized":true,"note":"Marisol capítulo 18"},
+    {"id":"5m95AK39kHI","year":2002,"category":"Novelas","broadcaster":"SBT","duration":2601,"authorized":true,"note":"Marisol capítulo 17"},
+    {"id":"_0RCNK_Z0Ck","year":2002,"category":"Novelas","broadcaster":"SBT","duration":2799,"authorized":true,"note":"Marisol capítulo 16"},
+    {"id":"-mAAOXs6Mkw","year":2009,"category":"Filmes","broadcaster":"","duration":6033,"authorized":true,"note":"Entre Irmãos — NetMovies Clássicos"},
+    {"id":"LyvuW_zJle4","year":1987,"category":"Filmes","broadcaster":"","duration":6535,"authorized":true,"note":"Hamburger Hill — NetMovies Clássicos"},
+    {"id":"L1NKrxNkA4o","year":1998,"category":"Filmes","broadcaster":"","duration":6915,"authorized":true,"note":"Tango — NetMovies Clássicos"},
+    {"id":"JCw2KgoGLoU","year":1986,"category":"Desenhos","broadcaster":"","duration":null,"authorized":true,"note":"Turma da Mônica: O último desejo"},
+    {"id":"f1V7LU4BOoI","year":1986,"category":"Desenhos","broadcaster":"","duration":null,"authorized":true,"note":"Turma da Mônica: Oh, que dia!"},
+    {"id":"eXZZ4kdclPU","year":1999,"category":"Desenhos","broadcaster":"","duration":null,"authorized":true,"note":"Turma da Mônica: Regras e exceções"},
+    {"id":"uoiEPP0k9pM","year":1999,"category":"Desenhos","broadcaster":"","duration":null,"authorized":true,"note":"Turma da Mônica: Mingau com chuva"},
+    {"id":"ffKjDBFvPxY","year":1997,"category":"Desenhos","broadcaster":"","duration":null,"authorized":true,"note":"Chico Bento no Shopping"}
   ],
   "excluded": []
 }
