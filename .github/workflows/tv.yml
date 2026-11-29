@@ -3,7 +3,30 @@ name: Atualizar e publicar TV
 on:
   push:
     branches: [main]
+
   workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Link do canal ou playlist do YouTube'
+        required: false
+        type: string
+
+      mode:
+        description: 'Modo de importacao'
+        type: choice
+        options: [discover, all, playlist]
+        default: discover
+
+      playlist:
+        description: 'ID da playlist (opcional)'
+        type: string
+        required: false
+
+      authorized:
+        description: 'Confirmo que a fonte e autorizada'
+        type: boolean
+        default: false
+
   schedule:
     - cron: '17 */6 * * *'
 
@@ -19,6 +42,7 @@ concurrency:
 jobs:
   catalog:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -26,16 +50,27 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Atualizar acervo
-        run: python scripts/sync.py
+      - name: Atualizar acervo e playlists
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          SOURCE_URL: ${{ inputs.channel }}
+          SOURCE_MODE: ${{ inputs.mode }}
+          PLAYLIST_ID: ${{ inputs.playlist }}
+          AUTHORIZED: ${{ inputs.authorized }}
+        run: |
+          if [ -n "$SOURCE_URL" ] && [ "$AUTHORIZED" != "true" ]; then
+            echo 'Confirme a autorizacao da fonte.'
+            exit 1
+          fi
+          python scripts/sync_v3.py --channel "$SOURCE_URL" --mode "${SOURCE_MODE:-discover}" --playlist "$PLAYLIST_ID"
 
       - name: Salvar catalogo atualizado
         run: |
           git config user.name "TV Saudades Eternas"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/catalogo.json
+          git add docs/catalogo.json docs/fontes.json
           if ! git diff --cached --quiet; then
-            git commit -m "Atualizar catalogo"
+            git commit -m "Atualizar acervo e playlists"
             git push
           fi
 
@@ -48,6 +83,7 @@ jobs:
   deploy:
     needs: catalog
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
