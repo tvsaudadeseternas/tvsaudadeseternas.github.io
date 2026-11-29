@@ -1,0 +1,58 @@
+name: Atualizar e publicar TV
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tv-saudades-eternas
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Atualizar acervo
+        run: python scripts/sync.py
+
+      - name: Salvar catalogo atualizado
+        run: |
+          git config user.name "TV Saudades Eternas"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/catalogo.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualizar catalogo"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: catalog
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publicar TV
+        id: deployment
+        uses: actions/deploy-pages@v4
