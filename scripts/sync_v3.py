@@ -45,6 +45,29 @@ def extract_year(text):
     match=set(int(y) for y in re.findall(r'\b(?:19\d{2}|20\d{2})\b',text or ''))
     return next(iter(match)) if len(match)==1 else None
 
+# Usar períodos como referência quando o episódio não tem data própria.
+# Não atribuir ano de estreia a remakes, trailers, homenagens ou bastidores recentes.
+MODERN=re.compile(r'\b(?:trailer|teaser|remake|reboot|reencontro|homenagem|aniversario|bastidores|ccxp|react|reacao|remix|edit|making of|se o castelo fosse|todas as vezes que|lista listilha listosa)\b')
+CASTELO_SEGMENTS=re.compile(r'\b(?:porteiro|poemas?|lustre do castelo|tibio e peronio|porque sim nao e resposta|ratinho|mau e godofredo|dedolandia|etevaldo|celeste|caipora|morgana|nino|biba|zequinha|pedro|episodio|capitulo|quadro|escovando os dentes|lavar as maos)\b')
+PROGRAMS=[(r'\bmundo da lua\b','Séries',1991,1992),(r'\bconfissoes de adolescente\b','Séries',1994,1995),(r'\bglub glub\b','Séries',1991,1999),(r'\bilha ra tim bum\b','Séries',2002,2002),(r'\bra tim bum\b','Séries',1990,1994)]
+
+def historical_context(title, author='', channel_id='', parent=''):
+    t=normalize(title).replace('-',' '); a=normalize(author).replace('-',' '); p=normalize(parent).replace('-',' ')
+    if MODERN.search(t) or MODERN.search(p): return None
+    if re.search(r'\b(?:20[1-9]\d)\b',t): return None
+    is_castelo=channel_id=='UCSTzvPF1Fti4v7DBc9WfJGA' or 'castelo ra tim bum' in a or 'castelo ra tim bum' in t or 'castelo ra tim bum' in p
+    if is_castelo and (CASTELO_SEGMENTS.search(t) or CASTELO_SEGMENTS.search(p)):
+        return {'year':1994,'category':'Séries','period':'1994–1997','year_basis':'period','program':'Castelo Rá-Tim-Bum'}
+    for pattern,category,start,end in PROGRAMS:
+        if re.search(pattern,t) or re.search(pattern,p):
+            # Ilha e Castelo são tratados antes do Rá-Tim-Bum genérico.
+            if start==1990 and is_castelo: continue
+            return {'year':start,'category':category,'period':f'{start}–{end}' if start!=end else str(start),'year_basis':'period'}
+    if re.search(r'\bchiquititas\b',t+' '+p) and re.search(r'\b1997\b',t+' '+p):
+        return {'year':1997,'category':'Novelas','period':'1997–2001','year_basis':'period','program':'Chiquititas (versão original)'}
+    # Cocoricó atravessa 1996–2009 e versões posteriores: não presumir década.
+    return None
+
 def refine(title, desc, playlist, source):
     hint={'category':playlist.get('category') or source.get('category') or '', 'year':playlist.get('year') or source.get('year')}
     out=classify(title,hint)
@@ -54,12 +77,24 @@ def refine(title, desc, playlist, source):
         if original: out['year']=int(original[1])
     # Contexto explícito de playlist (por exemplo Chiquititas) supera palavra genérica "capítulo".
     if hint['category'] in CATEGORIES and hint['category']!='Outros': out['category']=hint['category']
+    context=historical_context(title,playlist.get('author',''),playlist.get('channel_id',''),playlist.get('title',''))
+    if context:
+        out['category']=context['category']
+        if not title_years and (not out['year'] or playlist.get('year_basis')=='period'):
+            out.update(context)
+    if MODERN.search(normalize(title).replace('-',' ')) or MODERN.search(normalize(playlist.get('title','')).replace('-',' ')):
+        if not title_years: out['year']=None
+        out.pop('period',None);out.pop('year_basis',None)
     return out
 
 def playlist_info(p, source):
     s=p['snippet'];t=s['title']; inferred=classify(t,source)
     if 'chiquititas' in t.lower() or 'marisol' in t.lower(): inferred['category']='Novelas'
-    return {'id':p['id'],'title':t,'author':s.get('channelTitle',''),'channel_id':s.get('channelId',''),'year':inferred['year'],'category':inferred['category'],'total':p.get('contentDetails',{}).get('itemCount',0)}
+    known=historical_context(t,s.get('channelTitle',''),s.get('channelId',''))
+    if known and not re.search(r'\b(?:19|20)\d{2}\b',t): inferred.update(known)
+    elif MODERN.search(normalize(t).replace('-',' ')):
+        inferred.update(year=None,category='Memórias')
+    return {'id':p['id'],'title':t,'author':s.get('channelTitle',''),'channel_id':s.get('channelId',''),'year':inferred['year'],'category':inferred['category'],'period':inferred.get('period'),'year_basis':inferred.get('year_basis'),'total':p.get('contentDetails',{}).get('itemCount',0)}
 
 def public_video(v):
     status=v.get('status',{});s=v.get('snippet',{});r=v.get('contentDetails',{}).get('regionRestriction',{})
@@ -137,7 +172,7 @@ def sync(channel='',mode='discover',playlist=''):
             if vid in manual: inferred.update({k:manual[vid].get(k) for k in ('year','category','broadcaster')})
             # Não cadastrar data fora da faixa se for vídeo novo inequivocamente moderno.
             if not oldv and isinstance(inferred.get('year'),int) and not 1980<=inferred['year']<=2009: continue
-            rec.update(inferred);rec.update(title=s['title'],author=s['channelTitle'],author_url='https://www.youtube.com/channel/'+s['channelId'],duration=duration(v['contentDetails']['duration']),checked=checked,attempted=checked,unavailable=False,source=source_url)
+            rec.pop('period',None);rec.pop('year_basis',None);rec.update(inferred);rec.update(title=s['title'],author=s['channelTitle'],author_url='https://www.youtube.com/channel/'+s['channelId'],duration=duration(v['contentDetails']['duration']),checked=checked,attempted=checked,unavailable=False,source=source_url)
             if p: rec['playlist_id']=p['id'];rec['playlist_title']=p['title']
             records[vid]=rec
     pending=sorted(records,key=lambda v:records[v].get('attempted') or '')[:2000]
